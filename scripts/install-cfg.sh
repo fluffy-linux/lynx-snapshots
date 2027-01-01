@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 # $LynxId: install-cfg.sh,v 1.5 2021/01/07 00:31:20 tom Exp $
 # install lynx.cfg, ensuring the old config-file is saved to a unique file,
 # and prepending customizations to the newly-installed file.

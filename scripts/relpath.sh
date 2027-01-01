@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 # Given two pathnames, print the first relative to the second.
 #
 # Adapted from

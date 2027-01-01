@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 # Invoked from cfg_defs.sh as a filter
 # Strip leading and trailing whitespace
 # Escape any iternal '\'

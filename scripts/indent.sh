@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 # $LynxId: indent.sh,v 1.6 2021/01/07 00:23:01 tom Exp $
 # Indent LYNX files (for reference).  See "lnx-indent" from
 #	https://invisible-island.net/cindent/

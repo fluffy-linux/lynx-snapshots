@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 # $LynxId: install-lss.sh,v 1.2 2021/01/07 00:32:39 tom Exp $
 # install lynx.lss, ensuring the old config-file is saved to a backup file.
 #

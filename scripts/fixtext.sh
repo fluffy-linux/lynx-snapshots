@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 # $LynxId: fixtext.sh,v 1.2 2021/01/07 00:21:03 tom Exp $
 
 # xgettext only processes literal strings.  Someone with a poor sense of humor
