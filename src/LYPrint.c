@@ -369,7 +369,7 @@ static void send_file_to_file(DocInfo *newdoc,
 	    FirstRecall = TRUE;
 	    FnameNum = FnameTotal;
 	    goto retry;
-	} else if ((outfile_fp = popen(buffer->str + 1, "w")) == NULL) {
+	} else if ((outfile_fp = LYPopen(buffer->str + 1, "w")) == NULL) {
 	    CTRACE((tfp, "LYPrint: errno is %d\n", errno));
 	    HTAlert(CANNOT_WRITE_TO_FILE);
 	    _statusline(NEW_FILENAME_PROMPT);

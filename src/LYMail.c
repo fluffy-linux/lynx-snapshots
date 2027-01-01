@@ -503,7 +503,7 @@ FILE *LYPipeToMailer(void)
 
     if (LYSystemMail()) {
 	HTSprintf0(&buffer, "%s %s", system_mail, system_mail_flags);
-	fp = popen(buffer, "w");
+	fp = LYPopen(buffer, "w");
 	CTRACE((tfp, "popen(%s) %s\n", buffer, fp != NULL ? "OK" : "FAIL"));
 	FREE(buffer);
     }

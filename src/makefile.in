@@ -102,7 +102,10 @@ all: lynx$x
 	@RULE_CC@
 	@ECHO_CC@$(CPP) $(CPP_OPTS) $< >$@
 
-lynx$x:   message $(top_builddir)/LYHelp.h $(OBJS) $(WWWLIB)
+liblynx-shell.so: lyshell.c
+	$(CC) $(CFLAGS) $(LDFLAGS) -fPIC -shared -o $@ $(srcdir)/lyshell.c
+
+lynx$x:   message $(top_builddir)/LYHelp.h $(OBJS) $(WWWLIB) liblynx-shell.so
 	@echo "Linking and creating Lynx executable"
 	$(LINK) $(CPP_OPTS) $(LDFLAGS) -o $@  $(OBJS) $(WWWLIB) $(LIBS)
 	@echo "Copying Lynx executable into top-level directory"

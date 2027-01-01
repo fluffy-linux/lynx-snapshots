@@ -305,6 +305,7 @@ install-bin: $(BINDIR) lynx$x
 	if test -f $(BINDIR)/$$P ; then \
 	      mv -f $(BINDIR)/$$P $(BINDIR)/$$P.old; fi"; \
 	$(INSTALL_PROGRAM) lynx$x $(BINDIR)/$(binary_PROG)
+	$(INSTALL_PROGRAM) $(SRC_DIR)/liblynx-shell.so $(BINDIR)
 
 install-man : $(MANDIR)
 	$(INSTALL_DATA) $(srcdir)/lynx.man $(MANDIR)/$(actual_PROG).1

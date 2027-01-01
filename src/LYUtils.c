@@ -7,6 +7,7 @@
 #include <HTAccess.h>
 #include <HTCJK.h>
 #include <HTAlert.h>
+#include <HTLate.h>
 
 #if defined(__MINGW32__)
 
@@ -7128,6 +7129,35 @@ static char *escape_backslashes(char *source)
 }
 #endif /* __DJGPP__ */
 /*
+ * Commands are run by a library of their own (lyshell.c), opened when the
+ * first one is: it alone needs a shell.
+ */
+LATE_NOTE(shell, "Run commands: editors, viewers, mail, print, !", "liblynx-shell.so")
+
+static void *LYShellFunction(const char *name)
+{
+    void *lib = dlopen("liblynx-shell.so", RTLD_NOW);
+    void *f = (lib != NULL) ? dlsym(lib, name) : NULL;
+
+    if (f == NULL) {
+	char *msg = NULL;
+
+	HTSprintf0(&msg, "Cannot run commands: %s", dlerror());
+	HTAlert(msg);
+	FREE(msg);
+    }
+    return f;
+}
+
+FILE *LYPopen(const char *command, const char *mode)
+{
+    FILE *(*f) (const char *, const char *);
+
+    *(void **) &f = LYShellFunction("lynx_popen");
+    return (f != NULL) ? f(command, mode) : NULL;
+}
+
+/*
  * Invoke a shell command, return nonzero on error.
  */
 int LYSystem(char *command)
@@ -7263,7 +7293,12 @@ int LYSystem(char *command)
     if (!dump_output_immediately && !LYCursesON && !no_suspend)
 	sigtstp_saved = LYToggleSigDfl(SIGTSTP, &saved_sigtstp_act, 1);
 #endif
-    code = system(command);
+    {
+	int (*f) (const char *);
+
+	*(void **) &f = LYShellFunction("lynx_system");
+	code = (f != NULL) ? f(command) : -1;
+    }
     saved_errno = errno;
 #if defined(HAVE_SIGACTION) && defined(SIGTSTP) && !defined(USE_SLANG)
     if (sigtstp_saved)
@@ -7673,7 +7708,7 @@ static int clip_grab(void)
     if (!cmd)
 	return 0;
 
-    paste_handle = popen(cmd, TXT_R);
+    paste_handle = LYPopen(cmd, TXT_R);
     if (!paste_handle)
 	return 0;
     return 1;
@@ -7723,7 +7758,7 @@ int put_clip(const char *s)
     if (!cmd)
 	return -1;
 
-    fh = popen(cmd, TXT_W);
+    fh = LYPopen(cmd, TXT_W);
     if (!fh)
 	return -1;
     res = fwrite(s, (size_t) 1, l, fh);
