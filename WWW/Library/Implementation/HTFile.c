@@ -2479,6 +2479,18 @@ static BOOL isBzip2Stream(FILE *fp)
     }
     return result;
 }
+
+/*
+ * The file, or NULL and libbz2's absence said.
+ */
+static BZFILE *open_bzip2(const char *localname)
+{
+    if (!HTLateBzip2()) {
+	HTAlert(dlerror());
+	return NULL;
+    }
+    return BZ2_bzopen(localname, BIN_R);
+}
 #endif
 
 #ifdef VMS
@@ -2613,10 +2625,7 @@ static int decompressAndParse(HTParentAnchor *anchor,
 		if (isBzip2Stream(fp)) {
 		    fclose(fp);
 		    fp = NULL;
-		    if (HTLateBzip2())
-			bzfp = BZ2_bzopen(localname, BIN_R);
-		    else
-			HTAlert(dlerror());
+		    bzfp = open_bzip2(localname);
 
 		    CTRACE((tfp, "HTLoadFile: bzopen of `%s' gives %p\n",
 			    localname, bzfp));
@@ -2712,7 +2721,7 @@ static int decompressAndParse(HTParentAnchor *anchor,
 		    if (isBzip2Stream(fp)) {
 			fclose(fp);
 			fp = NULL;
-			bzfp = BZ2_bzopen(localname, BIN_R);
+			bzfp = open_bzip2(localname);
 
 			CTRACE((tfp, "HTLoadFile: bzopen of `%s' gives %p\n",
 				localname, bzfp));
