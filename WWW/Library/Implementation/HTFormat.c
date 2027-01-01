@@ -65,6 +65,8 @@ static float HTMaxSecs = 1e10;	/* No effective limit */
 # include <zstd.h>
 #endif
 
+#include <HTLate.h>
+
 BOOL HTOutputSource = NO;	/* Flag: shortcut parser to stdout */
 
 /* this version used by the NetToText stream */
@@ -1391,6 +1393,11 @@ static int HTBrFileCopy(FILE *brfp, HTStream *sink)
     size_t normal_size;
     size_t normal_limit = 0;
 
+    if (!HTLateBrotli()) {
+	HTAlert(dlerror());
+	return -1;
+    }
+
     /*  Push the data down the stream
      */
     targetClass = *(sink->isa);	/* Copy pointers to procedures */
@@ -1522,6 +1529,11 @@ static int HTZstdFileCopy(FILE *zfp, HTStream *sink)
     int rv;
 
     rv = -1;
+
+    if (!HTLateZstd()) {
+	HTAlert(dlerror());
+	goto jout0;
+    }
 
     ibl = ZSTD_DStreamInSize();
     ibp = malloc(ibl);

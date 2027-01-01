@@ -53,6 +53,8 @@
 # include <zstd.h>
 #endif
 
+#include <HTLate.h>
+
 /* contains the name of the temp file which is being downloaded into */
 char *WWW_Download_File = NULL;
 BOOLEAN LYCancelDownload = FALSE;	/* exported to HTFormat.c in libWWW */
@@ -247,7 +249,12 @@ static void decompress_br(HTStream *me)
 	BrotliDecoderResult status2 = BROTLI_DECODER_RESULT_ERROR;
 	int status;
 	off_t bytes = 0;
-	FILE *ifp = fopen(in_name, BIN_R);
+	FILE *ifp = NULL;
+
+	if (HTLateBrotli())
+	    ifp = fopen(in_name, BIN_R);
+	else
+	    HTAlert(dlerror());
 
 	if (ifp != NULL) {
 	    CTRACE((tfp, "reading '%s'\n", in_name));
@@ -381,6 +388,11 @@ static void decompress_zstd(HTStream *me)	/* XXX too small a buffer; EINTR? */
 	size_t ibl, obl;
 
 	CTRACE((tfp, "decompressing '%s'\n", in_name));
+
+	if (!HTLateZstd()) {
+	    HTAlert(dlerror());
+	    goto jout0;
+	}
 
 	ibl = ZSTD_DStreamInSize();
 	ibp = malloc(ibl);

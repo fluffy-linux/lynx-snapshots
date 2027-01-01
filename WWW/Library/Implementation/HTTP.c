@@ -32,6 +32,7 @@
 #include <GridText.h>
 #include <LYStrings.h>
 #include <LYrcFile.h>
+#include <HTLate.h>
 #include <LYLeaks.h>
 
 BOOLEAN reloading = FALSE;	/* Reloading => send no-cache pragma to proxy */
@@ -409,13 +410,16 @@ static BOOL acceptEncoding(int code)
 	    program = HTGetProgramPath(ppCOMPRESS);
 	    break;
 	case encodingBZIP2:
-	    program = HTGetProgramPath(ppBZIP2);
+	    if (HTLateBzip2())
+		program = HTGetProgramPath(ppBZIP2);
 	    break;
 	case encodingBROTLI:
-	    program = HTGetProgramPath(ppBROTLI);
+	    if (HTLateBrotli())
+		program = HTGetProgramPath(ppBROTLI);
 	    break;
 	case encodingZSTD:
-	    program = HTGetProgramPath(ppZSTD);
+	    if (HTLateZstd())
+		program = HTGetProgramPath(ppZSTD);
 	    break;
 	default:
 	    break;

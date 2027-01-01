@@ -106,7 +106,7 @@ COMMON = $(HTWAIS_o) \
 	$(LOB)/HTAtom$o   $(LOB)/HTBTree$o  $(LOB)/HTChunk$o \
 	$(LOB)/HTDOS$o    $(LOB)/HTFTP$o    $(LOB)/HTFile$o \
 	$(LOB)/HTFinger$o $(LOB)/HTFormat$o $(LOB)/HTGopher$o \
-	$(LOB)/HTGroup$o  $(LOB)/HTLex$o    $(LOB)/HTList$o \
+	$(LOB)/HTGroup$o  $(LOB)/HTLate$o   $(LOB)/HTLex$o    $(LOB)/HTList$o \
 	$(LOB)/HTMIME$o   $(LOB)/HTMLDTD$o  $(LOB)/HTMLGen$o \
 	$(LOB)/HTNews$o   $(LOB)/HTParse$o  $(LOB)/HTPlain$o \
 	$(LOB)/HTRules$o  $(LOB)/HTString$o $(LOB)/HTStyle$o \
@@ -120,7 +120,7 @@ CFILES = $(HTWAIS_c) \
 	$(CMN)HTAtom.c    $(CMN)HTBTree.c   $(CMN)HTChunk.c \
 	$(CMN)HTDOS.c     $(CMN)HTFTP.c     $(CMN)HTFile.c \
 	$(CMN)HTFinger.c  $(CMN)HTFormat.c  $(CMN)HTGopher.c \
-	$(CMN)HTGroup.c   $(CMN)HTLex.c     $(CMN)HTList.c \
+	$(CMN)HTGroup.c   $(CMN)HTLate.c    $(CMN)HTLex.c     $(CMN)HTList.c \
 	$(CMN)HTMIME.c    $(CMN)HTMLDTD.c   $(CMN)HTMLGen.c \
 	$(CMN)HTNews.c    $(CMN)HTParse.c   $(CMN)HTPlain.c \
 	$(CMN)HTRules.c   $(CMN)HTString.c  $(CMN)HTStyle.c \
@@ -535,6 +535,11 @@ $(LOB)/HTAssoc$o : $(CMN)HTAssoc.c \
 		$(HTUTILS_H) \
 		$(LYLEAKS_H)
 	$(COMPILE) $(CMN)HTAssoc.c
+
+$(LOB)/HTLate$o : $(CMN)HTLate.c \
+		$(CMN)HTLate.h \
+		$(HTUTILS_H)
+	$(COMPILE) $(CMN)HTLate.c
 
 $(LOB)/HTLex$o : $(CMN)HTLex.c \
 		$(HTLEX_H) \

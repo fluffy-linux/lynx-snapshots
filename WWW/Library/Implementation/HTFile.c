@@ -83,6 +83,7 @@
 # include <LYPrettySrc.h>
 #endif
 
+#include <HTLate.h>
 #include <LYLeaks.h>
 
 typedef struct _HTSuffix {
@@ -2612,7 +2613,10 @@ static int decompressAndParse(HTParentAnchor *anchor,
 		if (isBzip2Stream(fp)) {
 		    fclose(fp);
 		    fp = NULL;
-		    bzfp = BZ2_bzopen(localname, BIN_R);
+		    if (HTLateBzip2())
+			bzfp = BZ2_bzopen(localname, BIN_R);
+		    else
+			HTAlert(dlerror());
 
 		    CTRACE((tfp, "HTLoadFile: bzopen of `%s' gives %p\n",
 			    localname, bzfp));
